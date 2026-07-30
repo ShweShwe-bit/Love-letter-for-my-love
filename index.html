@@ -1,0 +1,612 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MaMa 💗 Love Letter</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd1e6,#ff9fc9,#ffeaf3);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+
+/* pages */
+
+.page{
+display:none;
+width:90%;
+max-width:520px;
+text-align:center;
+animation:show 1s ease;
+}
+
+.page.active{
+display:block;
+}
+
+
+@keyframes show{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+
+
+/* envelope */
+
+.envelope{
+width:240px;
+height:170px;
+background:#fff;
+border-radius:15px;
+margin:auto;
+position:relative;
+box-shadow:0 15px 35px #cc6f98;
+animation:bounce 2s infinite;
+}
+
+
+.envelope:before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+
+border-left:120px solid transparent;
+border-right:120px solid transparent;
+border-top:90px solid #ff83b3;
+
+transition:.8s;
+}
+
+
+.envelope:hover:before{
+transform:rotateX(180deg);
+}
+
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+
+
+/* text */
+
+h1{
+color:#d63384;
+margin:25px 0;
+}
+
+h2{
+color:#c2185b;
+}
+
+p{
+color:#702044;
+font-size:18px;
+line-height:1.8;
+}
+
+
+
+/* button */
+
+button{
+
+margin-top:25px;
+
+padding:13px 35px;
+
+border:0;
+
+border-radius:40px;
+
+background:#ff4f9a;
+
+color:white;
+
+font-size:18px;
+
+box-shadow:0 5px 20px #d88;
+
+}
+
+
+
+/* letter */
+
+.paper{
+
+height:65vh;
+
+overflow-y:auto;
+
+background:#fff8fc;
+
+border-radius:20px;
+
+padding:25px;
+
+box-shadow:0 10px 30px #d889aa;
+
+text-align:left;
+
+}
+
+
+#letterText{
+
+white-space:pre-line;
+
+}
+
+
+
+/* bouquet */
+
+
+.bouquet{
+
+font-size:70px;
+
+animation:float 3s infinite;
+
+}
+
+
+@keyframes float{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+
+
+/* falling */
+
+.fall{
+
+position:absolute;
+
+top:-50px;
+
+animation:fall linear forwards;
+
+}
+
+
+@keyframes fall{
+
+to{
+
+transform:translateY(110vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* final hearts */
+
+
+.bigHeart{
+
+position:absolute;
+
+font-size:40px;
+
+animation:explode 2s forwards;
+
+}
+
+
+@keyframes explode{
+
+to{
+
+transform:translateY(-350px) scale(2);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* no button */
+
+#noBtn{
+
+position:absolute;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+
+<div class="envelope"></div>
+
+
+<h1>
+မောင့်ချစ်ရသူလေး 💗💘
+</h1>
+
+
+<p>
+မောင့်ရဲ့ နှလုံးသားထဲက စကားတချို့ကို
+ဒီစာထဲမှာ ထည့်ထားပါတယ်...
+</p>
+
+
+<button onclick="go(2)">
+Open Letter 💌
+</button>
+
+
+</div>
+
+
+
+
+<!-- PAGE 2 -->
+
+
+<div class="page" id="page2">
+
+
+<h1>
+Happy National Girlfriend Day ❤️
+</h1>
+
+
+<h2>
+To My Future Wife 💍
+</h2>
+
+
+<p>
+မောင့်ဘဝထဲကို ရောက်လာပေးတဲ့
+အဖိုးတန်ဆုံးသူလေးအတွက်...
+</p>
+
+
+<button onclick="go(3)">
+Next 💗
+</button>
+
+
+</div>
+
+
+
+
+<!-- PAGE 3 -->
+
+
+<div class="page" id="page3">
+
+
+<div class="paper">
+
+
+<h1>
+My Love ❤️
+</h1>
+
+
+<p id="letterText"></p>
+
+
+</div>
+
+
+<button onclick="go(4)">
+Next 🌹
+</button>
+
+
+</div>
+
+
+
+
+
+<!-- PAGE 4 -->
+
+
+<div class="page" id="page4">
+
+
+<div class="bouquet">
+
+🌹🌷💐🌸
+
+</div>
+
+
+<h1>
+Love You So Much<br>
+MaMa 💗💘
+</h1>
+
+
+<p>
+Will you stay with me forever?
+</p>
+
+
+<button onclick="yesClick()">
+Yes ❤️
+</button>
+
+
+<button id="noBtn" onmouseover="runNo()">
+No 💔
+</button>
+
+
+</div><script>
+
+
+// Page Change
+
+function go(page){
+
+document.querySelectorAll(".page")
+.forEach(p=>{
+p.classList.remove("active");
+});
+
+
+document.getElementById("page"+page)
+.classList.add("active");
+
+
+if(page===3){
+typeLetter();
+}
+
+}
+
+
+
+
+// Love Letter
+
+let loveText = `မမ ကမောင့်ရဲ့ အေးစက်နေတဲ့ဘဝထဲကို ဘုရားသခင်လက်ဆောင် ပေးထားတဲ့ အဖိုးတန်ဆုလာဘ်လေးတစ်ခုလိုပဲသိလား မမ။
+
+မမ ပြန်ရောက်လာတဲ့နေ့ကစပြီး မောင့်မှာမရှိခဲ့တဲ့အပြုံးတွေရော ရင်ခုန်မှုတွေရော ပြန်ရလာခဲ့တယ်။
+
+မမနဲ့စကားပြောရရင်လဲ လောကကြီးတစ်ခုလုံးကိုတောင် မေ့သွားလောက်အောင်ထိ မမနဲ့အတူရှိရတာက သိပ်ကိုပျော်ဖို့ကောင်းနေတာ။
+
+မမ မရှိတဲ့ဘဝမှာ မောင် ဘယ်လိုနေရမလဲဆိုတာလဲ မောင့်မှာ တွေးတောင်မတွေးကြည့်ရဲဘူး။
+
+ပြီးတော့ မောင်တို့ စတွေ့ခဲ့တဲ့အချိန်ကနေ အခုလက်ရှိအချိန်ထိ ကြုံခဲ့ရတဲ့ ပျော်စရာတွေ ဝမ်းနည်းစရာတွေ ပျော်စရာအမှတ်တရတွေကလဲ မောင့်အတွက် မေ့မရနိုင်လောက်ထိ မှတ်ဉာဏ်ထဲမှာ စွဲနေစေတယ်။
+
+မမနဲ့အတူရှိနေတဲ့အချိန်တွေမှာ မမရဲ့ ရယ်သံလေးတွေရယ် မမရဲ့ ချိုသာတဲ့အပြုံးလေးတွေ၊ စိတ်ကောက်လို့ နှုတ်ခမ်းလေးဆူတာရော စိတ်ကောက်ရင်ပြောင်းသွားတဲ့ မမရဲ့ချစ်စရာအသံလေးတွေပါ မောင့်အတွက် တန်ဖိုးအရမ်းကြီးတယ်။
+
+မောင် စိတ်ညစ်နေရင် အတူရှိပေးတာရယ် မမရဲ့အားပေးတဲ့စကားလေးတွေကလဲ မောင့်ကို အားတွေအများကြီးဖြစ်စေတယ်။
+
+ဒေါသထွက်နေရင်ပြောတဲ့ မမရဲ့လက်သုံးစကားလေးဖြစ်တဲ့
+
+"မောင်...မမ မကြိုက်ဘူးနော်"
+
+ဆိုတဲ့စကားလေးကတော့ Favourite ပေါ့နော်။
+
+မမရဲ့ နူးညံ့တဲ့အပြုအမူတွေအကုန်လုံးက မောင့်ကို မခွဲနိုင်အောင် ဖက်တွယ်ထားတယ်။
+
+ကြုံခဲ့ရသမျှတွေပြန်တွေးကြည့်ရင် မမလောက် မောင့်ကိုချစ်တဲ့သူ ဒီလောကမှာ မရှိနိုင်တော့ဘူး။
+
+အေးအတူ ပူအမျှလို့ အမြဲပြောတဲ့ မမကသာ မောင့်ဘဝရဲ့ အဖိုးမဖြတ်နိုင်တဲ့ အကောင်းဆုံးသူငယ်ချင်း၊ ရင်ဖွင့်ဖော်၊ ချစ်သူတစ်ဦးပါ။
+
+မမနဲ့သာ အတူဆိုရင် ဘဝမှာကြုံလာရမယ့် အခက်အခဲမှန်သမျှကို မောင်ရင်ဆိုင်နိုင်တယ်။
+
+ပင်လယ်ပြာမှာပဲ ရွက်လွှင့်ရ လွှင့်ရ မမနဲ့အတူသာဆို စွန့်စားရဲတယ်။
+
+မမရဲ့ မောင်ကိုထားမသွားဘဲ အမြဲချစ်နေမယ်ဆိုတဲ့ ကတိတစ်ခုပေးရုံနဲ့တင် မောင်က အရာရာကို ကြံ့ခံနိုင်တယ်နော်။
+
+မောင့်ရဲ့အချစ်ဆုံးရည်းစားကို စိတ်ညစ်စရာတွေမရှိအောင်ထားနိုင်ဖို့ မောင်ကြိုးစားမယ်။
+
+မောင်က သိပ်ချစ်တယ်နော်။
+
+လက်ထပ်ဖို့အထိ ဆုံးဖြတ်ထားတာမို့ မောင့်ရဲ့အချစ်ဆုံးအမျိုးသမီးလေးကလဲ မောင့်ကို အမြဲဆက်ချစ်နေပေးပါဦး ခင်ဗျာ။
+
+Happy National Girlfriend Day ပါ မောင့်ရဲ့ဇနီးလောင်းလေးရေ ❤️`;
+
+
+
+let count=0;
+
+
+function typeLetter(){
+
+let box=document.getElementById("letterText");
+
+box.innerHTML="";
+
+count=0;
+
+
+function write(){
+
+if(count<loveText.length){
+
+box.innerHTML += loveText.charAt(count);
+
+count++;
+
+setTimeout(write,35);
+
+}
+
+}
+
+write();
+
+}
+
+
+
+
+
+// YES
+
+function yesClick(){
+
+
+for(let i=0;i<100;i++){
+
+
+let heart=document.createElement("div");
+
+heart.className="bigHeart";
+
+heart.innerHTML="❤️";
+
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top="60vh";
+
+
+document.body.appendChild(heart);
+
+
+
+setTimeout(()=>{
+
+heart.remove();
+
+},2000);
+
+
+}
+
+
+alert("Forever With You MaMa 💗💘");
+
+
+}
+
+
+
+
+
+// NO RUN
+
+
+function runNo(){
+
+let btn=document.getElementById("noBtn");
+
+
+btn.style.left=Math.random()*80+"vw";
+
+btn.style.top=Math.random()*80+"vh";
+
+
+}
+
+
+
+
+// Falling petals
+
+
+setInterval(()=>{
+
+
+let f=document.createElement("div");
+
+
+f.className="fall";
+
+
+let things=[
+"🌹",
+"🌸",
+"❤️",
+"✨"
+];
+
+
+f.innerHTML=
+things[Math.floor(Math.random()*things.length)];
+
+
+f.style.left=Math.random()*100+"vw";
+
+
+f.style.animationDuration=
+(4+Math.random()*6)+"s";
+
+
+f.style.fontSize=
+(15+Math.random()*25)+"px";
+
+
+document.body.appendChild(f);
+
+
+
+setTimeout(()=>{
+
+f.remove();
+
+},10000);
+
+
+
+},300);
+
+
+
+</script>
+
+
+</body>
+</html>
